@@ -6,6 +6,7 @@ import SymptomGuide from '../components/SymptomGuide'
 import FODMAPTable from '../components/FODMAPTable'
 import DoctorPrep from '../components/DoctorPrep'
 import FAQ from '../components/FAQ'
+import DailyTips from '../components/DailyTips'
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <About />
       <IntoleranceCards />
       <SymptomGuide />
+      <DailyTips />
       <FODMAPTable />
       <DoctorPrep />
       <FAQ />

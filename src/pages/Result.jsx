@@ -42,6 +42,32 @@ export default function Result() {
     navigate('/quiz')
   }
 
+  const handleShare = async () => {
+    const text = `Meu Perfil GutGuide:
+Lactose: ${scores.lactose}/10
+Glúten/SIBO: ${scores.gluten + scores.sibo / 2}/10
+FODMAPs: ${scores.fodmap}/10
+SII: ${scores.sii}/10
+
+Descubra o seu também em GutGuide!`
+    
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: 'Meu Perfil GutGuide',
+          text: text,
+          url: window.location.origin,
+        })
+      } catch (err) {
+        console.error('Erro ao compartilhar:', err)
+      }
+    } else {
+      // Fallback: Copy to clipboard
+      navigator.clipboard.writeText(text)
+      alert('Relatório copiado para a área de transferência!')
+    }
+  }
+
   // Derived recommendations
   const getExams = () => {
     const exams = []
@@ -72,7 +98,12 @@ export default function Result() {
               </div>
               <div className="flex gap-2">
                 <button className="p-3 rounded-full bg-white text-texto-principal hover:shadow-md transition-all"><Download size={20} /></button>
-                <button className="p-3 rounded-full bg-white text-texto-principal hover:shadow-md transition-all"><Share2 size={20} /></button>
+                <button 
+                  onClick={handleShare}
+                  className="p-3 rounded-full bg-white text-texto-principal hover:shadow-md transition-all"
+                >
+                  <Share2 size={20} />
+                </button>
               </div>
             </div>
           </div>
